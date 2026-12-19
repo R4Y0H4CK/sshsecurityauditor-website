@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the difference between SSH service identification and SSH cryptographic security assessment. Compare Nmap SSH enumeration with SSHSecurity-r4y0h4ck-auditor.">
+  <meta name="keywords" content="SSH security audit, SSH cryptographic security, Nmap SSH, SSH algorithms, CVE assessment, post-quantum readiness, SSHSecurity">
+  <meta name="author" content="SSHSecurity-r4y0h4ck-auditor">
+  <meta property="og:title" content="How to Audit SSH Cryptographic Security Without Nmap">
+  <meta property="og:description" content="Service discovery tells you that SSH is running. A cryptographic audit examines the security posture of the SSH protocol.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0b1220">
+  <title>How to Audit SSH Cryptographic Security Without Nmap | SSHSecurity</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --text: #e8eef8;
+      --muted: #a8b6ca;
+      --accent: #63d5c2;
+      --accent-2: #80aaff;
+      --border: #2a3a53;
+      --warning: #f4c76b;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #101d31 0%, #0b1220 70%);
+    }
+    nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { color: var(--text); font-weight: 750; letter-spacing: .2px; }
+    .nav-link { color: var(--muted); font-size: .92rem; }
+    .hero { padding: 76px 0 66px; }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    h1 {
+      max-width: 900px;
+      margin: 14px 0 20px;
+      font-size: clamp(2.25rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .lead { max-width: 800px; color: var(--muted); font-size: 1.2rem; }
+    .hero-note { margin-top: 26px; color: var(--muted); font-size: .94rem; }
+    .button {
+      display: inline-block;
+      margin: 16px 10px 0 0;
+      padding: 11px 17px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #07131b;
+      font-weight: 750;
+    }
+    .button.secondary {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+    main { padding: 52px 0 80px; }
+    section { margin: 0 0 62px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; margin: 0 0 16px; }
+    h3 { font-size: 1.18rem; margin: 0 0 9px; }
+    p { margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .comparison {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .comparison table { width: 100%; border-collapse: collapse; }
+    .comparison th, .comparison td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison th { background: var(--surface-2); color: var(--text); }
+    .comparison td { color: var(--muted); }
+    .comparison tr:last-child td { border-bottom: 0; }
+    .image-panel {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .image-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 180px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #080d16;
+    }
+    .image-placeholder {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 1px dashed #52647d;
+      border-radius: 9px;
+      color: var(--muted);
+      text-align: center;
+      background: #0c1524;
+    }
+    figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+    .image-label { color: var(--text); font-weight: 750; display: block; margin-bottom: 4px; }
+    pre {
+      overflow-x: auto;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #070d17;
+      color: #d7e5f7;
+      font: .9rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .callout {
+      padding: 20px 22px;
+      border-left: 4px solid var(--warning);
+      border-radius: 8px;
+      background: #211d13;
+      color: #f0e4c6;
+    }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 22px 52px;
+      color: var(--muted);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 54px 0 48px; }
+      .comparison { overflow-x: auto; }
+      .comparison table { min-width: 650px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">SSHSecurity</a>
+        <a class="nav-link" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">View project on GitHub ↗</a>
+      </nav>
+      <div class="hero">
+        <div class="eyebrow">SSH security · Technical guide</div>
+        <h1>How to Audit SSH Cryptographic Security Without Nmap</h1>
+        <p class="lead">Finding an SSH service is not the same as evaluating its cryptographic security. This guide explains the difference between service identification and a focused assessment of the SSH protocol's security posture.</p>
+        <a class="button" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">Explore SSHSecurity on GitHub</a>
+        <a class="button secondary" href="#comparison">See the comparison</a>
+        <p class="hero-note">A practical comparison of complementary approaches — not a claim that one tool replaces the other.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>1. Discovering SSH is only the first step</h2>
+      <p>Network discovery tools such as Nmap help identify reachable hosts, open ports, and services. When an SSH service is found, service detection may report the port, protocol, and a software banner when the server provides one.</p>
+      <p>That information is useful, but it does not automatically describe the complete cryptographic posture of the SSH service. A banner such as <code>OpenSSH</code> with a version string is an identification clue; it is not a full assessment of the algorithms and protocol capabilities the server offers.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Service identification</span>
+          <h3>What is listening?</h3>
+          <p class="muted">Identify a reachable SSH service, its port, and available service or banner information. This establishes that SSH is present and gives an initial fingerprint.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Cryptographic assessment</span>
+          <h3>How is SSH configured?</h3>
+          <p class="muted">Inspect advertised key-exchange methods, host-key algorithms, ciphers, MACs, and compression options; then evaluate their security characteristics and relevant indicators.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>2. Nmap service detection vs. SSHSecurity assessment</h2>
+      <p class="muted">The examples below should be captured from the same authorized test host and as close together in time as practical. Replace the image files with your own genuine scan and audit screenshots.</p>
+      <div class="grid">
+        <figure class="image-panel">
+          <span class="tag">Example A · Service discovery</span>
+          <!-- IMAGE SLOT 1: Save your Nmap terminal screenshot as images/nmap-ssh-enumeration.png -->
+          <img src="images/nmap-ssh-enumeration.png" alt="Nmap output showing an SSH service, open port and service banner"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="image-placeholder" style="display:none">
+            <div><strong>INSERT IMAGE 1 — NMAP OUTPUT</strong><br>Place your Nmap terminal screenshot here.<br><code>images/nmap-ssh-enumeration.png</code></div>
+          </div>
+          <figcaption><span class="image-label">Nmap: identify the SSH service</span>Show the open SSH port, detected service, and banner/version information. Keep the command and relevant output visible.</figcaption>
+        </figure>
+        <figure class="image-panel">
+          <span class="tag">Example B · Protocol security audit</span>
+          <!-- IMAGE SLOT 2: Save your SSHSecurity console or report screenshot as images/sshsecurity-audit-report.png -->
+          <img src="images/sshsecurity-audit-report.png" alt="SSHSecurity report showing SSH algorithms and cryptographic security findings"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="image-placeholder" style="display:none">
+            <div><strong>INSERT IMAGE 2 — SSHSECURITY OUTPUT</strong><br>Place your SSHSecurity terminal or HTML report screenshot here.<br><code>images/sshsecurity-audit-report.png</code></div>
+          </div>
+          <figcaption><span class="image-label">SSHSecurity: assess the SSH cryptographic posture</span>Show the algorithm inventory, security classifications, key-exchange findings, Terrapin-related indicators, or report summary.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. What changes in the assessment?</h2>
+      <div class="comparison">
+        <table>
+          <thead>
+            <tr><th>Assessment area</th><th>Nmap service discovery</th><th>SSHSecurity</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reachable host and open port</td><td>Core discovery capability</td><td>Connects to the specified SSH endpoint for protocol assessment</td></tr>
+            <tr><td>SSH service/banner identification</td><td>Service detection and banner evidence</td><td>Collects SSH identification information as assessment context</td></tr>
+            <tr><td>Key-exchange algorithms</td><td>Available through relevant SSH NSE enumeration scripts</td><td>Enumerates and evaluates advertised key-exchange methods</td></tr>
+            <tr><td>Ciphers, MACs and host keys</td><td>Depends on the selected scripts and their output</td><td>Organizes advertised cryptographic capabilities and applies policy classifications</td></tr>
+            <tr><td>Terrapin-related indicators</td><td>Depends on scripts and checks selected</td><td>Evaluates relevant advertised algorithm combinations and Strict KEX indicators</td></tr>
+            <tr><td>Post-quantum readiness</td><td>Not the primary purpose of general service discovery</td><td>Identifies supported hybrid post-quantum key-exchange methods and distinguishes them from classical methods</td></tr>
+            <tr><td>CVE context</td><td>Can be extended with NSE vulnerability scripts and other data sources</td><td>Correlates available software evidence with public NVD/OSV vulnerability information and reports applicability uncertainty</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:14px">Nmap is extensible and has SSH-specific NSE scripts. The distinction here is the workflow and reporting focus: general service discovery versus a dedicated SSH cryptographic posture assessment.</p>
+    </section>
+
+    <section>
+      <h2>4. A focused SSHSecurity workflow</h2>
+      <ol class="steps">
+        <li><strong>Connect to the authorized SSH endpoint.</strong><br>SSHSecurity performs a remote protocol-level assessment without requiring SSH credentials or remote command execution for its initial checks.</li>
+        <li><strong>Collect advertised SSH capabilities.</strong><br>Inspect the server identification and the algorithms offered during SSH negotiation, including key exchange, host keys, encryption, MAC, and compression.</li>
+        <li><strong>Evaluate cryptographic posture.</strong><br>Classify algorithms against the project's security policy and highlight weak or insecure choices, while keeping technical identifiers intact.</li>
+        <li><strong>Review additional security indicators.</strong><br>Assess relevant Terrapin indicators and post-quantum readiness based on the capabilities the server advertises.</li>
+        <li><strong>Interpret vulnerability evidence carefully.</strong><br>Use available NVD/OSV data and software evidence to assign applicability states. A remote banner alone cannot prove the installed package version or whether a vendor backport is present.</li>
+      </ol>
+      <pre><code># Example: run a basic remote SSH assessment
+sshsa-auditor --target 192.0.2.10
+
+# Example: select report formats
+sshsa-auditor --target 192.0.2.10 --format html,json</code></pre>
+      <p class="muted">Replace the example address with an SSH host you are authorized to assess. Confirm the exact command-line options against the README for the release you are using.</p>
+    </section>
+
+    <section>
+      <h2>5. Important limitations: evidence is not certainty</h2>
+      <div class="callout">
+        A remote SSH assessment observes what the server exposes over the protocol. It generally cannot inspect the server's local package database, configuration files, vendor patch history, or runtime state. Therefore, banner-based CVE matching is an evidence-based estimate — not definitive proof that a remote host is vulnerable or exploitable.
+      </div>
+      <p style="margin-top:18px">The same principle applies to cryptographic negotiation: an advertised algorithm is evidence of server capability, not necessarily proof that every client will negotiate it. A predicted negotiation should not be described as an observed session unless a handshake verification was actually performed.</p>
+    </section>
+
+    <section>
+      <h2>6. Use the right tool for the question</h2>
+      <p>Nmap is valuable when the task is network discovery, port enumeration, and broad service identification. SSHSecurity is designed for a more focused question: <strong>what cryptographic capabilities does this SSH server advertise, and what do they imply for its security posture?</strong></p>
+      <p>These approaches can complement each other. Discover hosts and services with the tools appropriate to your environment, then use a dedicated SSH assessment when you need a structured review of SSH cryptographic configuration, relevant indicators, and post-quantum readiness.</p>
+      <a class="button" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">View SSHSecurity source code and documentation ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>SSHSecurity-r4y0h4ck-auditor</strong> · Open-source SSH cryptographic security assessment.</p>
+      <p>Use only against systems you own or are explicitly authorized to test. This page is educational and does not replace a complete security assessment.</p>
+    </div>
+  </footer>
+</body>
+</html>

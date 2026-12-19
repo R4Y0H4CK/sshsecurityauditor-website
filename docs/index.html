@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SSHSecurity is an open-source Python tool for remote SSH cryptographic security auditing, CVE applicability assessment, Terrapin-related indicators, and post-quantum readiness.">
+  <meta name="keywords" content="SSH security auditor, SSH cryptographic audit, OpenSSH CVE, Terrapin, post-quantum SSH, Python security tool">
+  <meta name="author" content="SSHSecurity-r4y0h4ck-auditor">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SSHSecurity — SSH Cryptographic Security Auditor">
+  <meta property="og:description" content="Assess SSH cryptographic configurations, vulnerability evidence, Terrapin-related indicators, and post-quantum readiness.">
+  <meta property="og:url" content="https://r4y0h4ck.github.io/sshsecurityauditor-website/">
+  <meta name="theme-color" content="#0a1220">
+  <link rel="canonical" href="https://r4y0h4ck.github.io/sshsecurityauditor-website/">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>SSHSecurity — SSH Cryptographic Security Auditor</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="./"><span class="brand-mark">SSH</span> SSHSecurity</a>
+    <nav aria-label="Main navigation">
+      <a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a>
+      <a href="#articles">Articles</a><a href="#methodology">Methodology</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Open-source SSH security assessment</p>
+        <h1>Understand the cryptographic security of your <em>SSH services.</em></h1>
+        <p class="lead">SSHSecurity is an independent Python command-line tool for remotely assessing SSH cryptographic configurations, vulnerability evidence, Terrapin-related indicators, and post-quantum readiness.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor" target="_blank" rel="noopener noreferrer">Explore the auditor ↗</a>
+          <a class="button secondary" href="articles/ssh-cryptographic-audit/">Read the technical guide</a>
+        </div>
+        <p class="note">Initial assessment without Nmap, SSH credentials, or remote command execution.</p>
+      </div>
+      <div class="terminal-card" aria-label="Illustrative SSH assessment interface">
+        <div class="terminal-head"><span>● ● ●</span><b>SSH SECURITY ASSESSMENT</b><small>PROTOCOL</small></div>
+        <div class="terminal">
+          <p class="dim">$ sshsa-auditor --target 192.0.2.10</p>
+          <p><i>[SSH]</i> Collecting server capabilities...</p>
+          <hr>
+          <div><span>Key exchange</span><strong>Evaluated</strong></div>
+          <div><span>Ciphers &amp; MACs</span><strong>Evaluated</strong></div>
+          <div><span>Host-key algorithms</span><strong>Evaluated</strong></div>
+          <div><span>Terrapin indicators</span><strong>Reviewed</strong></div>
+          <div><span>Post-quantum readiness</span><strong>Reviewed</strong></div>
+          <hr><p class="dim"><i>●</i> Evidence-based protocol assessment</p>
+        </div>
+        <p class="terminal-caption">Illustrative interface concept — not a real scan result.</p>
+      </div>
+    </div>
+    <div class="container proofline"><span>SSH protocol analysis</span><span>Cryptographic posture</span><span>CVE intelligence</span><span>Post-quantum readiness</span></div>
+  </section>
+
+  <section class="container intro section">
+    <div><p class="eyebrow">The purpose</p><h2>Service discovery is not a cryptographic audit.</h2></div>
+    <div class="intro-copy">
+      <p>Discovering an open SSH port and identifying a server banner are useful first steps. They do not, by themselves, explain the cryptographic capabilities the server advertises or the security implications of those capabilities.</p>
+      <p>SSHSecurity focuses on the SSH protocol itself: it organizes advertised algorithms, evaluates them against security policy, and presents relevant indicators with explicit assessment limitations.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="capabilities">
+    <div class="container">
+      <div class="section-title centered"><p class="eyebrow">Assessment capabilities</p><h2>A focused view of SSH security</h2><p>Inspect the cryptographic surface of an SSH service and understand what the available evidence can — and cannot — establish.</p></div>
+      <div class="features">
+        <article class="feature"><span class="feature-code">KEX</span><h3>Key-exchange analysis</h3><p>Enumerate advertised key-exchange methods and assess their cryptographic characteristics, including hybrid post-quantum options.</p></article>
+        <article class="feature"><span class="feature-code">ENC</span><h3>Ciphers, MACs &amp; host keys</h3><p>Review encryption algorithms, message authentication codes, host-key algorithms, and compression capabilities.</p></article>
+        <article class="feature"><span class="feature-code">CVE</span><h3>Vulnerability intelligence</h3><p>Correlate available software evidence with public NVD and OSV data, while distinguishing applicability states and uncertainty.</p></article>
+        <article class="feature"><span class="feature-code">TRP</span><h3>Terrapin-related indicators</h3><p>Review relevant advertised algorithm combinations and Strict KEX indicators without claiming that configuration alone proves exploitability.</p></article>
+        <article class="feature"><span class="feature-code">PQC</span><h3>Post-quantum readiness</h3><p>Identify supported hybrid post-quantum key-exchange methods and distinguish them from classical algorithms.</p></article>
+        <article class="feature"><span class="feature-code">RPT</span><h3>Structured reporting</h3><p>Generate readable assessment output to support technical review, remediation planning, and security documentation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section workflow" id="workflow">
+    <div>
+      <p class="eyebrow">How it works</p><h2>From SSH capabilities to actionable context.</h2>
+      <p class="section-lead">The initial remote assessment uses information exposed through the SSH protocol. It does not need an SSH account or remote shell access.</p>
+      <ol class="steps">
+        <li><b>Connect to the SSH endpoint</b><p>Contact the authorized host and collect its SSH identification and protocol negotiation capabilities.</p></li>
+        <li><b>Enumerate cryptographic options</b><p>Organize key exchange, host keys, ciphers, MACs, and compression methods advertised by the server.</p></li>
+        <li><b>Evaluate security indicators</b><p>Apply policy classifications and review relevant Terrapin and post-quantum indicators.</p></li>
+        <li><b>Interpret vulnerability evidence</b><p>Correlate available software information with public vulnerability data and communicate uncertainty.</p></li>
+      </ol>
+    </div>
+    <aside class="principles">
+      <p class="eyebrow">Assessment principles</p>
+      <div><b>✓</b><p><strong>Remote protocol assessment</strong><small>Analyze capabilities exposed by SSH.</small></p></div>
+      <div><b>✓</b><p><strong>No credentials for initial checks</strong><small>No SSH login or remote command execution required.</small></p></div>
+      <div><b>✓</b><p><strong>Evidence-aware findings</strong><small>Separate observations, estimates, and unknowns.</small></p></div>
+      <div><b>✓</b><p><strong>Open-source Python project</strong><small>Review the implementation and methodology.</small></p></div>
+      <small class="aside-note">Designed for authorized security assessment.</small>
+    </aside>
+  </section>
+
+  <section class="band comparison">
+    <div class="container compare-layout">
+      <div><p class="eyebrow">Different objectives</p><h2>Identify the service. Then examine its cryptography.</h2>
+        <p>Nmap is a capable network discovery and service enumeration tool, with SSH-specific NSE scripts. SSHSecurity provides a dedicated workflow for evaluating SSH cryptographic posture and presenting related evidence.</p>
+        <a class="inline-link" href="articles/ssh-cryptographic-audit/">How to Audit SSH Cryptographic Security Without Nmap →</a>
+      </div>
+      <div class="compare-cards">
+        <article><small>NETWORK DISCOVERY</small><h3>Nmap</h3><p>Identify hosts, open ports, services, and perform selected checks using scripts.</p></article>
+        <article class="highlight"><small>SSH-FOCUSED ASSESSMENT</small><h3>SSHSecurity</h3><p>Assess advertised SSH algorithms, cryptographic classifications, and related security indicators.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="articles">
+    <div class="section-title"><p class="eyebrow">Technical knowledge</p><h2>Research, guides &amp; comparisons</h2><p>Technical articles explain the assessment approach, evidence sources, and limitations behind SSH security findings.</p></div>
+    <article class="article">
+      <div class="article-number">01</div>
+      <div><small>SSH CRYPTOGRAPHIC SECURITY · TECHNICAL GUIDE</small><h3><a href="articles/ssh-cryptographic-audit/">How to Audit SSH Cryptographic Security Without Nmap</a></h3><p>Understand the difference between identifying an SSH service and evaluating its cryptographic configuration. Includes a practical Nmap and SSHSecurity comparison.</p><a class="inline-link" href="articles/ssh-cryptographic-audit/">Read article →</a></div>
+      <span class="article-arrow">↗</span>
+    </article>
+    <p class="coming-soon">More technical articles will be published as the project documentation grows.</p>
+  </section>
+
+  <section class="container section methodology" id="methodology">
+    <div class="method-box"><p class="eyebrow">Methodology &amp; limitations</p><h2>Security findings must reflect the evidence.</h2>
+      <p>A remote SSH assessment observes capabilities exposed by the protocol. A server banner alone cannot confirm the installed operating-system package, vendor backports, local configuration files, or runtime state. CVE applicability based on incomplete remote evidence must therefore be treated as an assessment — not definitive proof of vulnerability or exploitability.</p>
+      <p>Similarly, advertised algorithms describe server capabilities; they do not prove which algorithms every client will negotiate. Predicted negotiation and observed handshake results must remain clearly distinguished.</p>
+      <a class="inline-link" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor#readme" target="_blank" rel="noopener noreferrer">Review project documentation and limitations ↗</a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner"><div><p class="eyebrow">Explore the project</p><h2>Take a closer look at SSH security.</h2><p>Review the source code, installation instructions, assessment methodology, and project updates.</p></div>
+      <a class="button primary" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor" target="_blank" rel="noopener noreferrer">Visit GitHub repository ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-top"><a class="brand" href="./"><span class="brand-mark">SSH</span> SSHSecurity</a><p>Independent, open-source SSH cryptographic security assessment.</p><div><a href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor" target="_blank" rel="noopener noreferrer">GitHub</a><a href="articles/ssh-cryptographic-audit/">Technical articles</a></div></div>
+  <div class="container footer-bottom"><span>© 2026 SSHSecurity-r4y0h4ck-auditor</span><span>Use only on systems you own or are authorized to assess.</span></div>
+</footer>
+</body>
+</html>
