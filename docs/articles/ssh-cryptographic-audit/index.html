@@ -202,7 +202,7 @@
         <a class="nav-link" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">View project on GitHub ↗</a>
       </nav>
       <div class="hero">
-        <div class="eyebrow">SSH security · Technical guide</div>
+        <div class="eyebrow">SSH security auditor· Technical guide</div>
         <h1>How to Audit SSH Cryptographic Security Without Nmap</h1>
         <p class="lead">Finding an SSH service is not the same as evaluating its cryptographic security. This guide explains the difference between service identification and a focused assessment of the SSH protocol's security posture.</p>
         <a class="button" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">Explore SSHSecurity on GitHub</a>
@@ -232,7 +232,7 @@
     </section>
 
     <section id="comparison">
-      <h2>2. Nmap service detection vs. SSHSecurity assessment</h2>
+      <h2>2. Nmap service detection vs. SSHSecurity-r4y0h4ck-auditor assessment</h2>
       <p class="muted">The examples below should be captured from the same authorized test host and as close together in time as practical. Replace the image files with your own genuine scan and audit screenshots.</p>
       <div class="grid">
         <figure class="image-panel">
@@ -248,12 +248,12 @@
         <figure class="image-panel">
           <span class="tag">Example B · Protocol security audit</span>
           <!-- IMAGE SLOT 2: Save your SSHSecurity console or report screenshot as images/sshsecurity-audit-report.png -->
-          <img src="images/sshsecurity-audit-report.png" alt="SSHSecurity report showing SSH algorithms and cryptographic security findings"
+          <img src="images/sshsecurity-audit-report.png" alt="SSHSecurity-r4y0h4ck-auditor report showing SSH algorithms and cryptographic security findings"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
           <div class="image-placeholder" style="display:none">
-            <div><strong>INSERT IMAGE 2 — SSHSECURITY OUTPUT</strong><br>Place your SSHSecurity terminal or HTML report screenshot here.<br><code>images/sshsecurity-audit-report.png</code></div>
+            <div><strong>INSERT IMAGE 2 — SSHSECURITY OUTPUT</strong><br>Place your SSHSecurity r4y0h4ck auditor terminal or HTML report screenshot here.<br><code>images/sshsecurity-audit-report.png</code></div>
           </div>
-          <figcaption><span class="image-label">SSHSecurity: assess the SSH cryptographic posture</span>Show the algorithm inventory, security classifications, key-exchange findings, Terrapin-related indicators, or report summary.</figcaption>
+          <figcaption><span class="image-label">SSHSecurity-r4y0h4ck-auditor: assess the SSH cryptographic posture</span>Show the algorithm inventory, security classifications, key-exchange findings, Terrapin-related indicators, or report summary.</figcaption>
         </figure>
       </div>
     </section>
@@ -282,17 +282,17 @@
     <section>
       <h2>4. A focused SSHSecurity workflow</h2>
       <ol class="steps">
-        <li><strong>Connect to the authorized SSH endpoint.</strong><br>SSHSecurity performs a remote protocol-level assessment without requiring SSH credentials or remote command execution for its initial checks.</li>
+        <li><strong>Connect to the authorized SSH endpoint.</strong><br>SSHSecurity-r4y0h4ck-auditor performs a remote protocol-level assessment without requiring SSH credentials or remote command execution for its initial checks.</li>
         <li><strong>Collect advertised SSH capabilities.</strong><br>Inspect the server identification and the algorithms offered during SSH negotiation, including key exchange, host keys, encryption, MAC, and compression.</li>
         <li><strong>Evaluate cryptographic posture.</strong><br>Classify algorithms against the project's security policy and highlight weak or insecure choices, while keeping technical identifiers intact.</li>
         <li><strong>Review additional security indicators.</strong><br>Assess relevant Terrapin indicators and post-quantum readiness based on the capabilities the server advertises.</li>
         <li><strong>Interpret vulnerability evidence carefully.</strong><br>Use available NVD/OSV data and software evidence to assign applicability states. A remote banner alone cannot prove the installed package version or whether a vendor backport is present.</li>
       </ol>
       <pre><code># Example: run a basic remote SSH assessment
-sshsa-auditor --target 192.0.2.10
+ssh-security-auditor --target 192.0.2.10
 
 # Example: select report formats
-sshsa-auditor --target 192.0.2.10 --format html,json</code></pre>
+ssh-security-auditor --target 192.0.2.10 --format html,json</code></pre>
       <p class="muted">Replace the example address with an SSH host you are authorized to assess. Confirm the exact command-line options against the README for the release you are using.</p>
     </section>
 
@@ -306,7 +306,7 @@ sshsa-auditor --target 192.0.2.10 --format html,json</code></pre>
 
     <section>
       <h2>6. Use the right tool for the question</h2>
-      <p>Nmap is valuable when the task is network discovery, port enumeration, and broad service identification. SSHSecurity is designed for a more focused question: <strong>what cryptographic capabilities does this SSH server advertise, and what do they imply for its security posture?</strong></p>
+      <p>Nmap is valuable when the task is network discovery, port enumeration, and broad service identification. SSHSecurity-r4y0h4ck-auditor is designed for a more focused question: <strong>what cryptographic capabilities does this SSH server advertise, and what do they imply for its security posture?</strong></p>
       <p>These approaches can complement each other. Discover hosts and services with the tools appropriate to your environment, then use a dedicated SSH assessment when you need a structured review of SSH cryptographic configuration, relevant indicators, and post-quantum readiness.</p>
       <a class="button" href="https://github.com/R4Y0H4CK/SSHSecurity-r4y0h4ck-auditor">View SSHSecurity source code and documentation ↗</a>
     </section>
